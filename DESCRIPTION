@@ -1,0 +1,19 @@
+Package: evalstats
+Title: Tell Whether One LLM Really Beats Another on Your Eval
+Version: 0.1.0
+Authors@R: person("zips", role = c("aut", "cre"), email = "zips@users.noreply.github.com")
+Description: Paired comparisons of models scored on the same eval questions:
+    each model's score with a confidence interval, the difference between two
+    models with its confidence interval and p-value (an exact McNemar test for
+    pass/fail scores), standard errors that account for questions coming in
+    groups, the smallest difference an eval of a given size can detect, and
+    how many questions an eval needs. Works from R or the command line.
+License: MIT + file LICENSE
+URL: https://github.com/zips/evalstats
+BugReports: https://github.com/zips/evalstats/issues
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports: stats, utils
+Suggests: jsonlite, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1
