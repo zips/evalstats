@@ -1,0 +1,15 @@
+#!/usr/bin/env Rscript
+# The evalstats command line: evalstats compare results.csv
+# Uses the installed package, or the source folder this script sits in.
+if (requireNamespace("evalstats", quietly = TRUE)) {
+  quit(status = evalstats::main(commandArgs(trailingOnly = TRUE)))
+}
+script <- sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE))
+folder <- dirname(normalizePath(script))
+while (!file.exists(file.path(folder, "DESCRIPTION")) && dirname(folder) != folder) folder <- dirname(folder)
+if (!dir.exists(file.path(folder, "R"))) {
+  message("evalstats: install the package first, or run this script from the source folder")
+  quit(status = 2)
+}
+for (f in sort(list.files(file.path(folder, "R"), pattern = "[.]R$", full.names = TRUE))) source(f)
+quit(status = main(commandArgs(trailingOnly = TRUE)))
